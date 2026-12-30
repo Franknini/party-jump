@@ -1,0 +1,9 @@
+// Cloudflare Workers 的部署設定。name 要和 Cloudflare 上的專案名稱一樣。
+{
+  "name": "party-jump",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "PartyRoom" }] },
+  // 免費方案的 Durable Object 只能用 SQLite 版
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PartyRoom"] }]
+}
